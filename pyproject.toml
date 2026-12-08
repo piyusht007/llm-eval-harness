@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-eval-harness"
+version = "0.1.0"
+description = "Golden-set evaluation harness for LLM prompts: deterministic metrics, calibrated LLM-as-judge, and a CI gate that blocks prompt regressions."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Piyush Tiwari" }]
+keywords = ["llm", "evaluation", "llm-as-judge", "prompt-engineering", "ci", "mlops"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# The core harness (mock provider, metrics, calibration, gate) has zero runtime dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+openai = ["openai>=1.40"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+evalharness = "evalharness.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/piyusht007/llm-eval-harness"
+
+[tool.setuptools.packages.find]
+include = ["evalharness*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "SIM905"]  # line length is left to `ruff format`

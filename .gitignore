@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Harness scratch output (committed sample reports live in reports/*.md / reports/*.json)
+.eval_cache/
+.ci/
+reports/ci/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

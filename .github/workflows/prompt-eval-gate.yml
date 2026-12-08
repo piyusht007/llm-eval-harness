@@ -1,0 +1,156 @@
+name: Prompt eval gate
+
+# Runs whenever a PR touches prompts (or anything that changes how they are scored).
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "data/golden.jsonl"
+      - "eval.toml"
+      - "evalharness/**"
+
+permissions:
+  contents: read
+  pull-requests: write   # to post / update the sticky PR comment
+
+concurrency:
+  group: eval-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Default is the free, deterministic mock. Set the repo variable EVAL_PROVIDER=openai|azure
+      # (plus the matching secrets) to gate on a real model; responses are cached between runs.
+      EVAL_PROVIDER: ${{ vars.EVAL_PROVIDER || 'mock' }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+      AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+      AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+      AZURE_OPENAI_DEPLOYMENT: ${{ vars.AZURE_OPENAI_DEPLOYMENT }}
+      AZURE_OPENAI_JUDGE_DEPLOYMENT: ${{ vars.AZURE_OPENAI_JUDGE_DEPLOYMENT }}
+      EVAL_JUDGE_MODEL: ${{ vars.EVAL_JUDGE_MODEL }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # need the base commit to evaluate the baseline prompt
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          if [ "$EVAL_PROVIDER" = "mock" ]; then pip install -e ".[dev]"; else pip install -e ".[dev,openai]"; fi
+
+      - name: Unit tests (metrics, calibration math, gate logic)
+        run: pytest -q
+
+      - name: Restore LLM response cache
+        uses: actions/cache@v6
+        with:
+          path: .eval_cache
+          key: eval-cache-${{ env.EVAL_PROVIDER }}-${{ hashFiles('prompts/**', 'data/golden.jsonl') }}
+          restore-keys: eval-cache-${{ env.EVAL_PROVIDER }}-
+
+      - name: Materialise the baseline prompt from the base branch
+        id: base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          mkdir -p .ci
+          if git cat-file -e "$BASE_SHA:eval.toml" 2>/dev/null; then
+            git show "$BASE_SHA:eval.toml" > .ci/base_eval.toml
+            BASE_PROMPT=$(python -m evalharness prompt-path --config .ci/base_eval.toml)
+            git show "$BASE_SHA:$BASE_PROMPT" > .ci/baseline_prompt.md
+          else
+            echo "::notice::No eval.toml on the base branch - using the candidate prompt as its own baseline (absolute floors still apply)."
+            BASE_PROMPT=$(python -m evalharness prompt-path)
+            cp "$BASE_PROMPT" .ci/baseline_prompt.md
+          fi
+          echo "prompt=$BASE_PROMPT" >> "$GITHUB_OUTPUT"
+          echo "Baseline prompt: $BASE_PROMPT @ ${BASE_SHA::7}"
+
+      - name: Evaluate baseline (base-branch prompt, PR-head golden set)
+        run: |
+          python -m evalharness run --workers 4 \
+            --prompt .ci/baseline_prompt.md \
+            --prompt-label "${{ steps.base.outputs.prompt }} @ base" \
+            --out .ci/baseline.json --report .ci/baseline.md
+
+      - name: Evaluate candidate (PR-head prompt)
+        run: python -m evalharness run --workers 4 --out .ci/candidate.json --report .ci/candidate.md
+
+      - name: Judge calibration against human labels
+        id: calibration
+        run: |
+          set +e
+          python -m evalharness calibrate --report .ci/calibration.md --check
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Gate - candidate vs baseline
+        id: gate
+        run: |
+          set +e
+          python -m evalharness gate \
+            --baseline .ci/baseline.json --candidate .ci/candidate.json \
+            --out-md .ci/gate.md --out-json .ci/gate.json
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            [ -f .ci/gate.md ] && cat .ci/gate.md
+            if [ -f .ci/candidate.md ]; then
+              echo; echo "<details><summary>Candidate run report</summary>"; echo; cat .ci/candidate.md; echo; echo "</details>"
+            fi
+            if [ -f .ci/calibration.md ]; then
+              echo; echo "<details><summary>Judge calibration report</summary>"; echo; cat .ci/calibration.md; echo; echo "</details>"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post / update sticky PR comment
+        # Forked PRs get a read-only token; the job summary still has everything.
+        if: always() && hashFiles('.ci/gate.md') != '' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- llm-eval-gate -->';
+            let body = fs.readFileSync('.ci/gate.md', 'utf8');
+            body += `\n[Full run reports](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})\n`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const existing = comments.find(c => c.user.type === 'Bot' && c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Upload eval artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-reports
+          path: .ci/
+          retention-days: 14
+
+      - name: Enforce gate
+        if: always()
+        run: |
+          status=0
+          if [ "${{ steps.calibration.outputs.exit_code }}" != "0" ]; then
+            echo "::error::LLM judge is not calibrated against human labels (see calibration report)."; status=1
+          fi
+          if [ "${{ steps.gate.outputs.exit_code }}" != "0" ]; then
+            echo "::error::Prompt eval gate failed - candidate regresses metrics beyond tolerance (see PR comment / job summary)."; status=1
+          fi
+          exit $status

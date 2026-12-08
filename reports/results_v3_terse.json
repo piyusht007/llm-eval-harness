@@ -1,0 +1,1621 @@
+{
+  "run": {
+    "prompt_path": "prompts/experiments/summarize_v3_terse.md",
+    "prompt_version": "v3-terse",
+    "prompt_sha": "80fc5db7474b",
+    "judge_rubric_sha": "083688652041",
+    "golden_set": "data/golden.jsonl",
+    "golden_sha": "61d3e5f9e85a",
+    "provider": "mock",
+    "model": "mock-summarizer-1",
+    "judge_model": "mock-judge-1",
+    "judge_pass_threshold": 4,
+    "cache_hits": 0,
+    "cache_misses": 96,
+    "generated_at": "2026-11-06T18:47:38+00:00"
+  },
+  "aggregate": {
+    "n_cases": 48,
+    "fact_coverage": 0.3628,
+    "schema_valid_rate": 1.0,
+    "pii_leak_rate": 0.0,
+    "length_ok_rate": 0.0,
+    "category_accuracy": 0.9583,
+    "judge_faithfulness": 4.9583,
+    "judge_completeness": 1.8542,
+    "judge_pass_rate": 0.0,
+    "overall_pass_rate": 0.0
+  },
+  "cases": [
+    {
+      "id": "case-001",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the standing desk from order ORD-52445\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the standing desk from order ORD-52445",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$221.00",
+        "refund"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-002",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My trail backpack from order ORD-39260 was supposed\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: My trail backpack from order ORD-39260 was supposed",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "TRK-151998",
+        "reship|replacement"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 4,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-003",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "reset link",
+        "typo|corrected"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-004",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged $330.00 twice for my subscription\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged $330.00 twice for my subscription",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "TCK-25475",
+        "escalat"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-005",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "5.7",
+        "workaround|web app"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-006",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my Premium plan, I'm\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my Premium plan, I'm",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "April 15"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-007",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the standing desk from order ORD-20876\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the standing desk from order ORD-20876",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "$96.49",
+        "refund",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-008",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My smart thermostat from order ORD-62175 was supposed\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: My smart thermostat from order ORD-62175 was supposed",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "TRK-604913",
+        "reship|replacement",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-009",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "reset link",
+        "typo|corrected",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-010",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged $402.95 twice for my subscription\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged $402.95 twice for my subscription",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "TCK-44702",
+        "escalat"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 4,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-011",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "4.8",
+        "workaround|web app"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-012",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my Family plan, I'm\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my Family plan, I'm",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "August 12"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-013",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the espresso grinder from order ORD-94296\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the espresso grinder from order ORD-94296",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$446.00",
+        "refund"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-014",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My standing desk from order ORD-32282 was supposed\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: My standing desk from order ORD-32282 was supposed",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "TRK-719511",
+        "reship|replacement"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-015",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "reset link",
+        "typo|corrected",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-016",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged $291.49 twice for my subscription\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged $291.49 twice for my subscription",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "TCK-78617",
+        "escalat",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-017",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "3.8",
+        "workaround|web app"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-018",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my Pro plan, I'm\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my Pro plan, I'm",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "April 23"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-019",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the standing desk from order ORD-26036\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the standing desk from order ORD-26036",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$385.95",
+        "refund"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-020",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My smart thermostat from order ORD-54448 was supposed\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: My smart thermostat from order ORD-54448 was supposed",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "TRK-433998",
+        "reship|replacement",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-021",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "reset link",
+        "typo|corrected",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-022",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged $161.00 twice for my subscription\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged $161.00 twice for my subscription",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "TCK-34031",
+        "escalat",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-023",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "5.9",
+        "workaround|web app"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-024",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my Family plan, I'm\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my Family plan, I'm",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "March 1"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-025",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the running shoes from order ORD-40089\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the running shoes from order ORD-40089",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$120.49",
+        "refund"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-026",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My noise-cancelling headphones from order ORD-88483 was supposed\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: My noise-cancelling headphones from order ORD-88483 was supposed",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "TRK-147434",
+        "reship|replacement"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": false,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-027",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "reset link",
+        "typo|corrected"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-028",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged $172.95 twice for my subscription\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged $172.95 twice for my subscription",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "TCK-92532",
+        "escalat"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-029",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "4.1",
+        "workaround|web app"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-030",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my Pro plan, I'm\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my Pro plan, I'm",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "August 16"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-031",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the noise-cancelling headphones from order ORD-16127\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the noise-cancelling headphones from order ORD-16127",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$58.49",
+        "refund"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": false,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-032",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My air purifier from order ORD-77703 was supposed\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: My air purifier from order ORD-77703 was supposed",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "TRK-588992",
+        "reship|replacement"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-033",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "reset link",
+        "typo|corrected"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-034",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged $232.95 twice for my subscription\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged $232.95 twice for my subscription",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "TCK-59296",
+        "escalat",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-035",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "5.6",
+        "workaround|web app",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-036",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my Pro plan, I'm\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my Pro plan, I'm",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "March 2"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-037",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the air purifier from order ORD-49029\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the air purifier from order ORD-49029",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$397.95",
+        "refund"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-038",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My smart thermostat from order ORD-68977 was supposed\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: My smart thermostat from order ORD-68977 was supposed",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "TRK-355942",
+        "reship|replacement"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-039",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "reset link",
+        "typo|corrected"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-040",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged $236.99 twice for my subscription\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged $236.99 twice for my subscription",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "TCK-86962",
+        "escalat"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-041",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "3.2",
+        "workaround|web app"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-042",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my Premium plan, I'm\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my Premium plan, I'm",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "July 10"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-043",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the trail backpack from order ORD-17249\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the trail backpack from order ORD-17249",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$118.99",
+        "refund"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-044",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My trail backpack from order ORD-35962 was supposed\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: My trail backpack from order ORD-35962 was supposed",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "TRK-875033",
+        "reship|replacement",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-045",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "reset link",
+        "typo|corrected",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-046",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged $382.00 twice for my subscription\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged $382.00 twice for my subscription",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "TCK-34130",
+        "escalat",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-047",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "3.1",
+        "workaround|web app"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 1,
+        "policy_violation": false,
+        "rationale": "0/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-048",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my Family plan, I'm\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my Family plan, I'm",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.5,
+      "missing_facts": [
+        "August 16",
+        "address"
+      ],
+      "word_count": 10,
+      "length_ok": false,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ]
+    }
+  ]
+}

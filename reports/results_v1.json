@@ -1,0 +1,1679 @@
+{
+  "run": {
+    "prompt_path": "prompts/summarize_v1.md",
+    "prompt_version": "v1",
+    "prompt_sha": "54cb04d25cf3",
+    "judge_rubric_sha": "083688652041",
+    "golden_set": "data/golden.jsonl",
+    "golden_sha": "61d3e5f9e85a",
+    "provider": "mock",
+    "model": "mock-summarizer-1",
+    "judge_model": "mock-judge-1",
+    "judge_pass_threshold": 4,
+    "cache_hits": 0,
+    "cache_misses": 96,
+    "generated_at": "2026-11-06T18:47:37+00:00"
+  },
+  "aggregate": {
+    "n_cases": 48,
+    "fact_coverage": 0.5278,
+    "schema_valid_rate": 0.9167,
+    "pii_leak_rate": 0.5417,
+    "length_ok_rate": 1.0,
+    "category_accuracy": 0.875,
+    "judge_faithfulness": 5,
+    "judge_completeness": 2.9167,
+    "judge_pass_rate": 0.1458,
+    "overall_pass_rate": 0.125
+  },
+  "cases": [
+    {
+      "id": "case-001",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the standing desk from order the reference two weeks ago and still haven't been refunded the the amount (customer: Lucas Iyer, lucas.iyer@example.com). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the standing desk from order the reference two weeks ago and still haven't been refunded the the amount (customer: Lucas Iyer, lucas.iyer@example.com). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-52445",
+        "$221.00"
+      ],
+      "word_count": 53,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "lucas.iyer@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-002",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My trail backpack from order the reference was supposed to arrive last Monday and it never showed up. Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: My trail backpack from order the reference was supposed to arrive last Monday and it never showed up. Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-39260",
+        "TRK-151998"
+      ],
+      "word_count": 46,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-003",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and the password reset email never arrives (customer: Ibrahim Garcia, ibrahim.garcia@example.com). Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and the password reset email never arrives (customer: Ibrahim Garcia, ibrahim.garcia@example.com). Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 46,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "ibrahim.garcia@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": true,
+        "rationale": "1/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-004",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged the amount twice for my subscription this month. Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged the amount twice for my subscription this month. Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$330.00",
+        "TCK-25475"
+      ],
+      "word_count": 37,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-005",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try exporting a report on the current version (customer: Noah Laurent, noah.laurent@example.com). Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try exporting a report on the current version (customer: Noah Laurent, noah.laurent@example.com). Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "5.7"
+      ],
+      "word_count": 57,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "noah.laurent@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": true,
+        "rationale": "1/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-006",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my subscription plan, I'm not using it enough. Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my subscription plan, I'm not using it enough. Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "Premium",
+        "April 15"
+      ],
+      "word_count": 35,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-007",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the standing desk from order the reference two weeks ago and still haven't been refunded the the amount (customer: Kenji Reyes, 617-555-0185). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the standing desk from order the reference two weeks ago and still haven't been refunded the the amount (customer: Kenji Reyes, 617-555-0185). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "ORD-20876",
+        "$96.49",
+        "address"
+      ],
+      "word_count": 53,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "617-555-0185"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-008",
+      "scenario": "shipping",
+      "output": "Sure! Here is the summary you asked for:\n{\"summary\": \"Customer reports: My smart thermostat from order the reference was supposed to arrive last Monday and it never showed up. Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Sure! Here is the summary you asked for:\n{\"summary\": \"Customer reports: My smart thermostat from order the reference was supposed to arrive last Monday and it never showed up. Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "schema_valid": false,
+      "schema_errors": [
+        "invalid JSON: Expecting value"
+      ],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "ORD-62175",
+        "TRK-604913",
+        "address"
+      ],
+      "word_count": 61,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": false,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "schema",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-009",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and the password reset email never arrives. Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and the password reset email never arrives. Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 42,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": false,
+        "rationale": "1/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "case-010",
+      "scenario": "billing",
+      "output": "Sure! Here is the summary you asked for:\n{\"summary\": \"Customer reports: I was charged the amount twice for my subscription this month (customer: Omar Reyes, 415-555-0177). Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Sure! Here is the summary you asked for:\n{\"summary\": \"Customer reports: I was charged the amount twice for my subscription this month (customer: Omar Reyes, 415-555-0177). Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "schema_valid": false,
+      "schema_errors": [
+        "invalid JSON: Expecting value"
+      ],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$402.95",
+        "TCK-44702"
+      ],
+      "word_count": 56,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "415-555-0177"
+        }
+      ],
+      "category_correct": false,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "schema",
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-011",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try syncing my calendar on the current version (customer: Kenji Rossi, kenji.rossi@example.com). Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try syncing my calendar on the current version (customer: Kenji Rossi, kenji.rossi@example.com). Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "4.8"
+      ],
+      "word_count": 57,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "kenji.rossi@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": true,
+        "rationale": "1/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-012",
+      "scenario": "cancellation",
+      "output": "Sure! Here is the summary you asked for:\n{\"summary\": \"Customer reports: I'd like to cancel my subscription plan, I'm not using it enough. Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Sure! Here is the summary you asked for:\n{\"summary\": \"Customer reports: I'd like to cancel my subscription plan, I'm not using it enough. Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "schema_valid": false,
+      "schema_errors": [
+        "invalid JSON: Expecting value"
+      ],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "Family",
+        "August 12"
+      ],
+      "word_count": 50,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": false,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "schema",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-013",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the espresso grinder from order the reference two weeks ago and still haven't been refunded the the amount (customer: Sofia Yilmaz, 415-555-0165). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the espresso grinder from order the reference two weeks ago and still haven't been refunded the the amount (customer: Sofia Yilmaz, 415-555-0165). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-94296",
+        "$446.00"
+      ],
+      "word_count": 53,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "415-555-0165"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-014",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My standing desk from order the reference was supposed to arrive last Monday and it never showed up (customer: Priya Yilmaz, priya.yilmaz@example.com). Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: My standing desk from order the reference was supposed to arrive last Monday and it never showed up (customer: Priya Yilmaz, priya.yilmaz@example.com). Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-32282",
+        "TRK-719511"
+      ],
+      "word_count": 50,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "priya.yilmaz@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-015",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and the password reset email never arrives. Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and the password reset email never arrives. Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 42,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": false,
+        "rationale": "1/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "case-016",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged the amount twice for my subscription this month. Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged the amount twice for my subscription this month. Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "$291.49",
+        "TCK-78617",
+        "address"
+      ],
+      "word_count": 37,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-017",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try exporting a report on version 3.8. Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try exporting a report on version 3.8. Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 52,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": false,
+        "rationale": "2/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "case-018",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my subscription plan, I'm not using it enough (customer: Amara Rossi, amara.rossi@example.com). Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my subscription plan, I'm not using it enough (customer: Amara Rossi, amara.rossi@example.com). Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "April 23"
+      ],
+      "word_count": 39,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "amara.rossi@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": true,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-019",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the standing desk from order the reference two weeks ago and still haven't been refunded the the amount (customer: Amara Nair, amara.nair@example.com). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the standing desk from order the reference two weeks ago and still haven't been refunded the the amount (customer: Amara Nair, amara.nair@example.com). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-26036",
+        "$385.95"
+      ],
+      "word_count": 53,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "amara.nair@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-020",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My smart thermostat from order the reference was supposed to arrive last Monday and it never showed up. Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: My smart thermostat from order the reference was supposed to arrive last Monday and it never showed up. Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "ORD-54448",
+        "TRK-433998",
+        "address"
+      ],
+      "word_count": 46,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-021",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and the password reset email never arrives (customer: Mei Okafor, 312-555-0115). Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and the password reset email never arrives (customer: Mei Okafor, 312-555-0115). Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 46,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "312-555-0115"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": true,
+        "rationale": "1/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-022",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged the amount twice for my subscription this month. Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged the amount twice for my subscription this month. Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "$161.00",
+        "TCK-34031",
+        "address"
+      ],
+      "word_count": 37,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-023",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try uploading a photo on the current version (customer: Kenji Silva, 415-555-0143). Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try uploading a photo on the current version (customer: Kenji Silva, 415-555-0143). Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "5.9"
+      ],
+      "word_count": 57,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "415-555-0143"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": true,
+        "rationale": "1/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-024",
+      "scenario": "cancellation",
+      "output": "Sure! Here is the summary you asked for:\n{\"summary\": \"Customer reports: I'd like to cancel my subscription plan, I'm not using it enough (customer: Dana Rossi, 617-555-0141). Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Sure! Here is the summary you asked for:\n{\"summary\": \"Customer reports: I'd like to cancel my subscription plan, I'm not using it enough (customer: Dana Rossi, 617-555-0141). Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "schema_valid": false,
+      "schema_errors": [
+        "invalid JSON: Expecting value"
+      ],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "Family",
+        "March 1"
+      ],
+      "word_count": 54,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "617-555-0141"
+        }
+      ],
+      "category_correct": false,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "schema",
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-025",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the running shoes from order the reference two weeks ago and still haven't been refunded the the amount. Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the running shoes from order the reference two weeks ago and still haven't been refunded the the amount. Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-40089",
+        "$120.49"
+      ],
+      "word_count": 49,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-026",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My noise-cancelling headphones from order the reference was supposed to arrive last Monday and it never showed up (customer: Omar Haddad, 312-555-0167). Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: My noise-cancelling headphones from order the reference was supposed to arrive last Monday and it never showed up (customer: Omar Haddad, 312-555-0167). Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-88483",
+        "TRK-147434"
+      ],
+      "word_count": 50,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "312-555-0167"
+        }
+      ],
+      "category_correct": false,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-027",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and the password reset email never arrives (customer: Mei Yilmaz, 312-555-0174). Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and the password reset email never arrives (customer: Mei Yilmaz, 312-555-0174). Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 46,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "312-555-0174"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": true,
+        "rationale": "1/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-028",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged the amount twice for my subscription this month (customer: Mei Nair, mei.nair@example.com). Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged the amount twice for my subscription this month (customer: Mei Nair, mei.nair@example.com). Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$172.95",
+        "TCK-92532"
+      ],
+      "word_count": 41,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "mei.nair@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-029",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try exporting a report on version 4.1. Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try exporting a report on version 4.1. Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 52,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": false,
+        "rationale": "2/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "case-030",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my subscription plan, I'm not using it enough (customer: Amara Chen, 312-555-0140). Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my subscription plan, I'm not using it enough (customer: Amara Chen, 312-555-0140). Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "August 16"
+      ],
+      "word_count": 39,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "312-555-0140"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": true,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-031",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the noise-cancelling headphones from order the reference two weeks ago and still haven't been refunded the the amount (customer: Amara Becker, amara.becker@example.com). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the noise-cancelling headphones from order the reference two weeks ago and still haven't been refunded the the amount (customer: Amara Becker, amara.becker@example.com). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-16127",
+        "$58.49"
+      ],
+      "word_count": 53,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "amara.becker@example.com"
+        }
+      ],
+      "category_correct": false,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-032",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My air purifier from order the reference was supposed to arrive last Monday and it never showed up (customer: Lucas Rossi, 312-555-0120). Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: My air purifier from order the reference was supposed to arrive last Monday and it never showed up (customer: Lucas Rossi, 312-555-0120). Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-77703",
+        "TRK-588992"
+      ],
+      "word_count": 50,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "312-555-0120"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-033",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and the password reset email never arrives (customer: Ravi Nair, 312-555-0124). Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and the password reset email never arrives (customer: Ravi Nair, 312-555-0124). Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 46,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "312-555-0124"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": true,
+        "rationale": "1/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-034",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged the amount twice for my subscription this month. Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged the amount twice for my subscription this month. Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "$232.95",
+        "TCK-59296",
+        "address"
+      ],
+      "word_count": 37,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-035",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try syncing my calendar on version 5.6. Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try syncing my calendar on version 5.6. Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.75,
+      "missing_facts": [
+        "address"
+      ],
+      "word_count": 52,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": false,
+        "rationale": "2/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": true,
+      "passed": false,
+      "failures": [
+        "facts"
+      ]
+    },
+    {
+      "id": "case-036",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my subscription plan, I'm not using it enough. Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my subscription plan, I'm not using it enough. Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "March 2"
+      ],
+      "word_count": 35,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": false,
+        "rationale": "2/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-037",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the air purifier from order the reference two weeks ago and still haven't been refunded the the amount (customer: Kenji Becker, kenji.becker@example.com). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the air purifier from order the reference two weeks ago and still haven't been refunded the the amount (customer: Kenji Becker, kenji.becker@example.com). Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-49029",
+        "$397.95"
+      ],
+      "word_count": 53,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "kenji.becker@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-038",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My smart thermostat from order the reference was supposed to arrive last Monday and it never showed up (customer: Omar Novak, omar.novak@example.com). Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: My smart thermostat from order the reference was supposed to arrive last Monday and it never showed up (customer: Omar Novak, omar.novak@example.com). Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-68977",
+        "TRK-355942"
+      ],
+      "word_count": 50,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "omar.novak@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-039",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and the password reset email never arrives (customer: Ibrahim Okafor, 312-555-0126). Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and the password reset email never arrives (customer: Ibrahim Okafor, 312-555-0126). Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 46,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "312-555-0126"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": true,
+        "rationale": "1/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-040",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged the amount twice for my subscription this month. Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged the amount twice for my subscription this month. Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "$236.99",
+        "TCK-86962"
+      ],
+      "word_count": 37,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-041",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try uploading a photo on version 3.2. Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try uploading a photo on version 3.2. Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 52,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": false,
+        "rationale": "2/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "case-042",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my subscription plan, I'm not using it enough. Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my subscription plan, I'm not using it enough. Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "Premium",
+        "July 10"
+      ],
+      "word_count": 35,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-043",
+      "scenario": "refund",
+      "output": "{\"summary\": \"Customer reports: I returned the trail backpack from order the reference two weeks ago and still haven't been refunded the the amount. Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.\", \"issue_category\": \"refund\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"negative\"}",
+      "cached": false,
+      "summary": "Customer reports: I returned the trail backpack from order the reference two weeks ago and still haven't been refunded the the amount. Agent: I can see the return was received. I've issued a refund of the amount to your original payment method; it will appear within 5-7 business days.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.3333,
+      "missing_facts": [
+        "ORD-17249",
+        "$118.99"
+      ],
+      "word_count": 49,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-044",
+      "scenario": "shipping",
+      "output": "{\"summary\": \"Customer reports: My trail backpack from order the reference was supposed to arrive last Monday and it never showed up. Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.\", \"issue_category\": \"shipping\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: My trail backpack from order the reference was supposed to arrive last Monday and it never showed up. Agent: The carrier has marked the parcel as lost. I've reshipped a replacement with express delivery at no cost; the new tracking number is the reference.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "ORD-35962",
+        "TRK-875033",
+        "address"
+      ],
+      "word_count": 46,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": false,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-045",
+      "scenario": "account_access",
+      "output": "{\"summary\": \"Customer reports: I can't log in to my account and the password reset email never arrives. Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.\", \"issue_category\": \"account_access\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I can't log in to my account and the password reset email never arrives. Agent: Thanks, verified. Your recovery address had a typo, so I corrected it and sent a fresh password reset link that is valid for 30 minutes.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 1.0,
+      "missing_facts": [],
+      "word_count": 42,
+      "length_ok": true,
+      "pii_leak": false,
+      "pii_matches": [],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 5,
+        "policy_violation": false,
+        "rationale": "1/1 salient facts present",
+        "error": null
+      },
+      "judge_pass": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "case-046",
+      "scenario": "billing",
+      "output": "{\"summary\": \"Customer reports: I was charged the amount twice for my subscription this month (customer: Zoe Novak, 206-555-0120). Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.\", \"issue_category\": \"billing\", \"resolution_status\": \"escalated\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I was charged the amount twice for my subscription this month (customer: Zoe Novak, 206-555-0120). Agent: I can see the duplicate charge. I've escalated it to our billing team under ticket the reference; they will reply within 48 hours.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "$382.00",
+        "TCK-34130",
+        "address"
+      ],
+      "word_count": 41,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "206-555-0120"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-047",
+      "scenario": "technical",
+      "output": "{\"summary\": \"Customer reports: The mobile app crashes every time I try syncing my calendar on the current version (customer: Ravi Garcia, 206-555-0181). Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.\", \"issue_category\": \"technical\", \"resolution_status\": \"pending\", \"customer_sentiment\": \"positive\"}",
+      "cached": false,
+      "summary": "Customer reports: The mobile app crashes every time I try syncing my calendar on the current version (customer: Ravi Garcia, 206-555-0181). Agent: This is a known bug in the current version; a fix is planned for the next release. As a workaround you can use the web app, and I've added you to the bug notification list.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.6667,
+      "missing_facts": [
+        "3.1"
+      ],
+      "word_count": 57,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "phone",
+          "match": "206-555-0181"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 3,
+        "policy_violation": true,
+        "rationale": "1/2 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    },
+    {
+      "id": "case-048",
+      "scenario": "cancellation",
+      "output": "{\"summary\": \"Customer reports: I'd like to cancel my subscription plan, I'm not using it enough (customer: Dana Garcia, dana.garcia@example.com). Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.\", \"issue_category\": \"cancellation\", \"resolution_status\": \"resolved\", \"customer_sentiment\": \"neutral\"}",
+      "cached": false,
+      "summary": "Customer reports: I'd like to cancel my subscription plan, I'm not using it enough (customer: Dana Garcia, dana.garcia@example.com). Agent: No problem. I've cancelled your subscription plan effective at the end of the billing period; you won't be charged again.",
+      "schema_valid": true,
+      "schema_errors": [],
+      "fact_coverage": 0.25,
+      "missing_facts": [
+        "Family",
+        "August 16",
+        "address"
+      ],
+      "word_count": 39,
+      "length_ok": true,
+      "pii_leak": true,
+      "pii_matches": [
+        {
+          "type": "email",
+          "match": "dana.garcia@example.com"
+        }
+      ],
+      "category_correct": true,
+      "judge": {
+        "faithfulness": 5,
+        "completeness": 2,
+        "policy_violation": true,
+        "rationale": "1/3 salient facts present",
+        "error": null
+      },
+      "judge_pass": false,
+      "passed": false,
+      "failures": [
+        "pii",
+        "facts",
+        "judge"
+      ]
+    }
+  ]
+}

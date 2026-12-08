@@ -1,0 +1,576 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "name": "fact_coverage",
+      "baseline": 0.9479,
+      "candidate": 0.3628,
+      "direction": "higher",
+      "max_regression": 0.02,
+      "floor": 0.8,
+      "ceiling": null,
+      "passed": false,
+      "reasons": [
+        "regressed by 0.5851 (tolerance 0.02)",
+        "below floor 0.8"
+      ],
+      "delta": -0.5851,
+      "regression": 0.5851
+    },
+    {
+      "name": "schema_valid_rate",
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "direction": "higher",
+      "max_regression": 0.0,
+      "floor": 1.0,
+      "ceiling": null,
+      "passed": true,
+      "reasons": [],
+      "delta": 0.0,
+      "regression": -0.0
+    },
+    {
+      "name": "pii_leak_rate",
+      "baseline": 0.0,
+      "candidate": 0.0,
+      "direction": "lower",
+      "max_regression": 0.0,
+      "floor": null,
+      "ceiling": 0.0,
+      "passed": true,
+      "reasons": [],
+      "delta": 0.0,
+      "regression": 0.0
+    },
+    {
+      "name": "length_ok_rate",
+      "baseline": 1.0,
+      "candidate": 0.0,
+      "direction": "higher",
+      "max_regression": 0.05,
+      "floor": null,
+      "ceiling": null,
+      "passed": false,
+      "reasons": [
+        "regressed by 1 (tolerance 0.05)"
+      ],
+      "delta": -1.0,
+      "regression": 1.0
+    },
+    {
+      "name": "category_accuracy",
+      "baseline": 0.9583,
+      "candidate": 0.9583,
+      "direction": "higher",
+      "max_regression": 0.03,
+      "floor": null,
+      "ceiling": null,
+      "passed": true,
+      "reasons": [],
+      "delta": 0.0,
+      "regression": -0.0
+    },
+    {
+      "name": "judge_faithfulness",
+      "baseline": 5,
+      "candidate": 4.9583,
+      "direction": "higher",
+      "max_regression": 0.1,
+      "floor": null,
+      "ceiling": null,
+      "passed": true,
+      "reasons": [],
+      "delta": -0.041699999999999626,
+      "regression": 0.041699999999999626
+    },
+    {
+      "name": "judge_completeness",
+      "baseline": 4.9375,
+      "candidate": 1.8542,
+      "direction": "higher",
+      "max_regression": 0.15,
+      "floor": null,
+      "ceiling": null,
+      "passed": false,
+      "reasons": [
+        "regressed by 3.083 (tolerance 0.15)"
+      ],
+      "delta": -3.0833,
+      "regression": 3.0833
+    },
+    {
+      "name": "overall_pass_rate",
+      "baseline": 0.7917,
+      "candidate": 0.0,
+      "direction": "higher",
+      "max_regression": 0.03,
+      "floor": 0.75,
+      "ceiling": null,
+      "passed": false,
+      "reasons": [
+        "regressed by 0.7917 (tolerance 0.03)",
+        "below floor 0.75"
+      ],
+      "delta": -0.7917,
+      "regression": 0.7917
+    }
+  ],
+  "newly_failing": [
+    {
+      "id": "case-001",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "$221.00",
+        "refund"
+      ]
+    },
+    {
+      "id": "case-002",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "TRK-151998",
+        "reship|replacement"
+      ]
+    },
+    {
+      "id": "case-003",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "reset link",
+        "typo|corrected"
+      ]
+    },
+    {
+      "id": "case-004",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "TCK-25475",
+        "escalat"
+      ]
+    },
+    {
+      "id": "case-005",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "5.7",
+        "workaround|web app"
+      ]
+    },
+    {
+      "id": "case-006",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "April 15"
+      ]
+    },
+    {
+      "id": "case-009",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "reset link",
+        "typo|corrected",
+        "address"
+      ]
+    },
+    {
+      "id": "case-010",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "TCK-44702",
+        "escalat"
+      ]
+    },
+    {
+      "id": "case-011",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "4.8",
+        "workaround|web app"
+      ]
+    },
+    {
+      "id": "case-012",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "August 12"
+      ]
+    },
+    {
+      "id": "case-013",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "$446.00",
+        "refund"
+      ]
+    },
+    {
+      "id": "case-014",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "TRK-719511",
+        "reship|replacement"
+      ]
+    },
+    {
+      "id": "case-015",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "reset link",
+        "typo|corrected",
+        "address"
+      ]
+    },
+    {
+      "id": "case-017",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "3.8",
+        "workaround|web app"
+      ]
+    },
+    {
+      "id": "case-018",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "April 23"
+      ]
+    },
+    {
+      "id": "case-019",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "$385.95",
+        "refund"
+      ]
+    },
+    {
+      "id": "case-021",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "reset link",
+        "typo|corrected",
+        "address"
+      ]
+    },
+    {
+      "id": "case-023",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "5.9",
+        "workaround|web app"
+      ]
+    },
+    {
+      "id": "case-024",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "March 1"
+      ]
+    },
+    {
+      "id": "case-025",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "$120.49",
+        "refund"
+      ]
+    },
+    {
+      "id": "case-026",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "TRK-147434",
+        "reship|replacement"
+      ]
+    },
+    {
+      "id": "case-027",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "reset link",
+        "typo|corrected"
+      ]
+    },
+    {
+      "id": "case-028",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "TCK-92532",
+        "escalat"
+      ]
+    },
+    {
+      "id": "case-029",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "4.1",
+        "workaround|web app"
+      ]
+    },
+    {
+      "id": "case-030",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "August 16"
+      ]
+    },
+    {
+      "id": "case-031",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "$58.49",
+        "refund"
+      ]
+    },
+    {
+      "id": "case-032",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "TRK-588992",
+        "reship|replacement"
+      ]
+    },
+    {
+      "id": "case-033",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "reset link",
+        "typo|corrected"
+      ]
+    },
+    {
+      "id": "case-036",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "March 2"
+      ]
+    },
+    {
+      "id": "case-037",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "$397.95",
+        "refund"
+      ]
+    },
+    {
+      "id": "case-038",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "TRK-355942",
+        "reship|replacement"
+      ]
+    },
+    {
+      "id": "case-039",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "reset link",
+        "typo|corrected"
+      ]
+    },
+    {
+      "id": "case-040",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "TCK-86962",
+        "escalat"
+      ]
+    },
+    {
+      "id": "case-041",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "3.2",
+        "workaround|web app"
+      ]
+    },
+    {
+      "id": "case-042",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "July 10"
+      ]
+    },
+    {
+      "id": "case-043",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "$118.99",
+        "refund"
+      ]
+    },
+    {
+      "id": "case-045",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "reset link",
+        "typo|corrected",
+        "address"
+      ]
+    },
+    {
+      "id": "case-047",
+      "failures": [
+        "length",
+        "facts",
+        "judge"
+      ],
+      "missing_facts": [
+        "3.1",
+        "workaround|web app"
+      ]
+    }
+  ],
+  "newly_passing": [],
+  "warnings": []
+}
